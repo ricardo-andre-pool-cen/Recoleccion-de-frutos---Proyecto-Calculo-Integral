@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Red Cónica 3D | Simulación de Cosecha</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ESCENARIO 3D A PANTALLA COMPLETA -->
+  <div id="canvas3dContainer" aria-label="Simulación 3D de Red Cónica"></div>
+
+  <!-- BOTÓN FLOTANTE PARA RECUPERAR LA UI CUANDO ESTÁ OCULTA -->
+  <button id="btnShowUiFloating" class="btn btn-glass floating-restore hidden" title="Mostrar interfaz">
+    👁 Mostrar UI
+  </button>
+
+  <!-- BARRA SUPERIOR (HUD) -->
+  <header id="hudTopbar" class="hud-topbar">
+    <div class="hud-brand">
+      <button id="btnToggleDrawer" class="btn btn-glass" title="Mostrar u ocultar panel lateral">
+        ☰ Panel
+      </button>
+      <div>
+        <h1>Red Cónica 3D</h1>
+        <p class="subtitle">Simulación de caída, captura en red y análisis integral</p>
+      </div>
+    </div>
+
+    <div class="hud-actions">
+      <button id="btnToggleRed" class="btn btn-primary">
+        🟢 Red: ACTIVA
+      </button>
+      <button id="btnCosecharCanasta" class="btn btn-glass" title="Retirar frutos acumulados en la canasta">
+        🧺 Cosechar (<span id="hudCountCanasta">0</span>)
+      </button>
+      <button id="btnCamReset" class="btn btn-glass" title="Centrar cámara">
+        🎥 Centrar
+      </button>
+      <button id="btnPauseSim" class="btn btn-glass">
+        ⏸ Pausar
+      </button>
+      <button id="btnResetSim" class="btn btn-glass">
+        ↺ Reiniciar
+      </button>
+      <button id="btnTogglePhone" class="btn btn-accent">
+        📱 Celular
+      </button>
+      <button id="btnToggleAllUi" class="btn btn-glass" title="Ocultar o mostrar toda la interfaz">
+         Ocultar UI
+      </button>
+    </div>
+  </header>
+
+  <!-- PANEL LATERAL (CONTROLES DE APP + DATOS DE SIMULACIÓN) -->
+  <aside id="slideDrawer" class="slide-drawer open">
+    <div class="slide-tabs" role="tablist">
+      <button class="slide-tab active" data-target="slideAppControles">1. App y Entorno</button>
+      <button class="slide-tab" data-target="slideFruto">2. Fruto</button>
+      <button class="slide-tab" data-target="slideCalculo">3. Integral</button>
+    </div>
+
+    <div class="slide-viewport">
+      <!-- PESTAÑA 1: CONTROLES DE LA APP, ÁRBOL, RED Y CLIMA -->
+      <section id="slideAppControles" class="slide-pane active">
+        <h2>Controles de la aplicación</h2>
+
+        <div class="sim-control-card">
+          <div class="form-group">
+            <label for="inputTimeScale"><span>Velocidad del tiempo:</span> <strong id="valTimeScale">1.0x</strong></label>
+            <input type="range" id="inputTimeScale" min="0.1" max="25.0" step="0.1" value="1.0" />
+          </div>
+          <div class="form-group">
+            <label for="inputTreeScale"><span>Escala del árbol:</span> <strong id="valTreeScale">1.00x</strong></label>
+            <input type="range" id="inputTreeScale" min="0.5" max="2.0" step="0.05" value="1.0" />
+          </div>
+          <div class="form-group">
+            <label for="inputSpawnRate"><span>Aparición de brotes:</span> <strong id="valSpawnRate">1.60 /s</strong></label>
+            <input type="range" id="inputSpawnRate" min="0.1" max="8.0" step="0.1" value="1.6" />
+          </div>
+          <div class="form-group">
+            <label for="inputGrowthRate"><span>Crecimiento y maduración:</span> <strong id="valGrowthRate">0.14 /s</strong></label>
+            <input type="range" id="inputGrowthRate" min="0.02" max="0.60" step="0.02" value="0.14" />
+          </div>
+          <div class="form-group">
+            <label for="inputDropRate"><span>Caída al madurar:</span> <strong id="valDropRate">0.35 /s</strong></label>
+            <input type="range" id="inputDropRate" min="0.05" max="1.50" step="0.05" value="0.35" />
+          </div>
+
+          <div class="auto-clean-row">
+            <label class="checkbox-label" for="inputCapacidadCanasta">
+              <span>Capacidad de canasta:</span>
+            </label>
+            <div class="limit-input-wrap">
+              <input type="number" id="inputCapacidadCanasta" value="38" min="10" max="200" step="2" class="control-input input-compact" />
+              <span>L</span>
+            </div>
+          </div>
+
+          <div class="two-cols">
+            <button id="btnCosecharCanastaSlide" class="btn btn-primary btn-sm">
+              🧺 Cosechar (<span id="slideCountCanasta">0</span>)
+            </button>
+            <button id="btnLimpiarMermaRed" class="btn btn-glass btn-sm" title="Quitar frutos retenidos en la red">
+              🧹 Limpiar Red
+            </button>
+          </div>
+        </div>
+
+        <h2>Parámetros de simulación</h2>
+
+        <div class="slider-list">
+          <div class="form-group">
+            <label for="inputRadioRed"><span>Radio de red (m):</span> <span><strong id="valRadioRed">2.8</strong> m</span></label>
+            <input type="range" id="inputRadioRed" min="1.2" max="4.2" step="0.1" value="2.8" />
+          </div>
+          <div class="form-group">
+            <label for="inputAnguloCono"><span>Inclinación (°):</span> <span><strong id="valAnguloCono">32</strong>°</span></label>
+            <input type="range" id="inputAnguloCono" min="15" max="50" step="1" value="32" />
+          </div>
+          <div class="form-group">
+            <label for="inputRigidezRed"><span>Rigidez de red (N/m):</span> <span><strong id="valRigidezRed">180</strong> N/m</span></label>
+            <input type="range" id="inputRigidezRed" min="60" max="420" step="10" value="180" />
+          </div>
+          <div class="form-group">
+            <label for="inputAmortiguamiento"><span>Amortiguamiento:</span> <span><strong id="valAmortiguamiento">0.88</strong></span></label>
+            <input type="range" id="inputAmortiguamiento" min="0.50" max="0.98" step="0.02" value="0.88" />
+          </div>
+          <div class="form-group">
+            <label for="inputViento"><span>Viento (m/s):</span> <strong id="valViento">1.4 m/s</strong></label>
+            <input type="range" id="inputViento" min="0.0" max="8.0" step="0.2" value="1.4" />
+          </div>
+          <div class="form-group">
+            <label for="inputTemp"><span>Temperatura (°C):</span> <span><strong id="valTemp">31</strong> °C</span></label>
+            <input type="range" id="inputTemp" min="18" max="42" step="1" value="31" />
+          </div>
+          <div class="form-group">
+            <label for="inputHumedad"><span>Humedad (%):</span> <span><strong id="valHumedad">78</strong>%</span></label>
+            <input type="range" id="inputHumedad" min="30" max="98" step="1" value="78" />
+          </div>
+        </div>
+
+        <div class="geo-summary" id="geoSummary"></div>
+      </section>
+
+      <!-- PESTAÑA 2: DATOS DEL FRUTO -->
+      <section id="slideFruto" class="slide-pane">
+        <h2>Datos del fruto</h2>
+        <div class="form-group">
+          <label for="selectFruto">Cultivo:</label>
+          <select id="selectFruto" class="control-input"></select>
+        </div>
+        <p id="frutoNotaCientifica" class="scientific-note"></p>
+
+        <div class="slider-list">
+          <div class="form-group">
+            <label for="inputMasa"><span>Masa media (kg):</span> <strong id="valMasa">0.54</strong></label>
+            <input type="range" id="inputMasa" min="0.10" max="2.50" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label for="inputPulpa"><span>Pulpa útil (%):</span> <span><strong id="valPulpa">71</strong>%</span></label>
+            <input type="range" id="inputPulpa" min="30" max="90" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="inputAbscision"><span>Caída base (frutos/día):</span> <strong id="valAbscision">14</strong></label>
+            <input type="range" id="inputAbscision" min="2" max="60" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="inputEnergiaCrit"><span>Límite golpe (J):</span> <strong id="valEnergiaCrit">2.8</strong></label>
+            <input type="range" id="inputEnergiaCrit" min="0.5" max="8.0" step="0.1" />
+          </div>
+          <div class="form-group">
+            <label for="inputKPudricion"><span>Pudrición (día⁻¹):</span> <strong id="valKPudricion">0.18</strong></label>
+            <input type="range" id="inputKPudricion" min="0.05" max="0.60" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label for="inputPrecio"><span>Precio ($ MXN/kg):</span> <strong id="valPrecio">38</strong></label>
+            <input type="range" id="inputPrecio" min="5" max="120" step="1" />
+          </div>
+        </div>
+
+        <details class="custom-fruit-box">
+          <summary>+ Nuevo cultivo</summary>
+          <div class="custom-fruit-form">
+            <input type="text" id="newFrutoNombre" placeholder="Nombre (ej. Guanábana)" class="control-input" />
+            <input type="text" id="newFrutoCientifico" placeholder="Nombre científico" class="control-input" />
+            <div class="two-cols">
+              <input type="number" id="newFrutoMasa" placeholder="Masa (kg)" step="0.05" min="0.05" max="5" class="control-input" />
+              <input type="number" id="newFrutoPrecio" placeholder="MXN/kg" step="1" min="1" max="300" class="control-input" />
+            </div>
+            <button id="btnAddFruto" class="btn btn-primary btn-sm">Agregar cultivo</button>
+          </div>
+        </details>
+      </section>
+
+      <!-- PESTAÑA 3: DATOS DE CÁLCULO INTEGRAL -->
+      <section id="slideCalculo" class="slide-pane">
+        <h2>Cálculo integral</h2>
+        <div class="two-cols">
+          <div class="form-group">
+            <label for="inputLimiteA">Inicio <i>a</i> (días):</label>
+            <input type="number" id="inputLimiteA" value="0" min="0" max="29" class="control-input" />
+          </div>
+          <div class="form-group">
+            <label for="inputLimiteB">Fin <i>b</i> (días):</label>
+            <input type="number" id="inputLimiteB" value="14" min="1" max="30" class="control-input" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inputSubintervalos"><span>Particiones <i>n</i> (<span id="badgeDeltaT">Δt = 1.00 d</span>):</span> <strong id="valSubintervalos">14</strong></label>
+          <input type="range" id="inputSubintervalos" min="4" max="60" step="2" value="14" />
+        </div>
+
+        <div class="form-group">
+          <label for="selectMetodo">Método:</label>
+          <select id="selectMetodo" class="control-input">
+            <option value="riemann_izq">Riemann (Izquierda)</option>
+            <option value="riemann_der">Riemann (Derecha)</option>
+            <option value="riemann_med" selected>Riemann (Punto medio)</option>
+            <option value="trapecio">Trapecio</option>
+            <option value="simpson">Simpson 1/3</option>
+          </select>
+        </div>
+
+        <canvas id="integralCanvas" width="340" height="175"></canvas>
+
+        <div class="math-cards-compact">
+          <div class="m-card">
+            <span>Caída total ∫<sub>a</sub><sup>b</sup> <i>r</i>(<i>t</i>) d<i>t</i></span>
+            <strong id="resTotalCaida">0.00 kg</strong>
+            <small id="resRiemannComp">Izq: 0.0 | Der: 0.0 | Simp: 0.0</small>
+          </div>
+          <div class="m-card ok">
+            <span>Rescatada ∫<sub>a</sub><sup>b</sup> <i>s</i>(<i>t</i>) d<i>t</i></span>
+            <strong id="resRescatada">0.00 kg</strong>
+            <small id="resPulpaRescatada">Pulpa neta: 0.00 kg</small>
+          </div>
+          <div class="m-card info">
+            <span>Merma evitada</span>
+            <strong id="resMermaEvitada">0.00 kg</strong>
+            <small id="resPorcentajeEvitado">+0.0% aprovechamiento</small>
+          </div>
+        </div>
+
+        <div class="tfc-box">
+          <div class="tfc-title">Teorema Fundamental: <i>F</i>'(<i>x</i>) = <i>r</i>(<i>x</i>)</div>
+          <div class="form-group">
+            <label for="inputTfcX"><span>Día <i>x</i>:</span> <strong id="valTfcX">7.0</strong></label>
+            <input type="range" id="inputTfcX" min="0.5" max="14" step="0.5" value="7" />
+          </div>
+          <div id="tfcValues" class="tfc-output"></div>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <!-- LECTURAS DE SIMULACIÓN EN VIVO (INFERIOR) -->
+  <div id="physicsPill" class="physics-pill">
+    <span>Vel. caída: <strong id="physVelSuelo">0.00 m/s</strong></span>
+    <span>Golpe suelo: <strong id="physEkSuelo">0.00 J</strong></span>
+    <span>Residual red: <strong id="physEkRed">0.00 J</strong></span>
+    <span>Flexión: <strong id="physDeflexion">0.0 cm</strong></span>
+    <span>Amortiguación: <strong id="physAmort">91%</strong></span>
+  </div>
+
+  <!-- VISTA DE CELULAR (DERECHA) -->
+  <aside id="phoneSimulator" class="phone-wrapper">
+    <div class="phone-chassis">
+      <div class="phone-status-bar">
+        <span>9:41</span>
+        <div class="phone-island"></div>
+        <span>5G · 100%</span>
+      </div>
+
+      <div class="phone-screen">
+        <div class="app-top">
+          <div>
+            <span class="app-badge">Datos de simulación</span>
+            <h3>Estado de canasta</h3>
+          </div>
+          <span class="sensor-pill" id="sensorStatusBadge">● ACTIVO</span>
+        </div>
+
+        <div class="app-hero">
+          <span class="app-hero-lbl">Canasta · Peso neto</span>
+          <div class="app-hero-val" id="appKgSalvados">0.00 kg</div>
+          <div class="app-hero-sub" id="appAhorroMXN">0 frutos · Valor útil: $0.00 MXN</div>
+        </div>
+
+        <div class="app-kpis">
+          <div class="kpi-box">
+            <strong class="ok" id="appConteoSanos">0</strong>
+            <span>Sanos</span>
+          </div>
+          <div class="kpi-box">
+            <strong class="warn" id="appConteoDanados">0</strong>
+            <span>Golpeados</span>
+          </div>
+          <div class="kpi-box">
+            <strong class="bad" id="appConteoPodridos">0</strong>
+            <span>Podridos</span>
+          </div>
+        </div>
+
+        <div class="app-diagnostic">
+          <strong>Estado de cosecha:</strong>
+          <p id="appAlertText">Iniciando lecturas...</p>
+        </div>
+
+        <ul class="app-specs">
+          <li><span>Cultivo / Diámetro:</span> <strong id="appEspecie">—</strong></li>
+          <li><span>Llenado:</span> <strong id="appEnMallaAhora">0%</strong></li>
+          <li><span>En red:</span> <strong id="appCobertura">0 frutos</strong></li>
+          <li><span>Cosechado:</span> <strong id="appRiesgo">0.00 kg</strong></li>
+        </ul>
+
+        <div class="app-feed-wrap">
+          <div class="feed-header">
+            <span>Registro de eventos</span>
+            <button id="btnExportCSV" class="btn-mini">⬇ CSV</button>
+          </div>
+          <div id="appEventFeed" class="app-feed"></div>
+        </div>
+
+        <div class="phone-home-bar"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- LIBRERÍA THREE.JS + ORBITCONTROLS + GLTFLOADER -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+
+  <!-- MÓDULOS DE LA APLICACIÓN -->
+  <script src="js/config/frutos.js"></script>
+  <script src="js/math/calculoIntegral.js"></script>
+  <script src="js/physics/redConicaCloth3D.js"></script>
+  <script src="js/simulation/treeManager.js"></script>
+  <script src="js/physics/frutoInstancia.js"></script>
+  <script src="js/simulation/escena3D.js"></script>
+  <script src="js/ui/appController.js"></script>
+
+</body>
+</html>
