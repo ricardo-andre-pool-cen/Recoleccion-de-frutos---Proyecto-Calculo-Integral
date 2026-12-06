@@ -2,7 +2,7 @@
 
 Aplicación web interactiva desarrollada en **Three.js (r128)** y **JavaScript modular (ES6+)** que modela en tiempo real la abscisión natural de frutos desde un árbol tridimensional, su impacto y amortiguación sobre una **red cónica deformable**, su canalización hacia una **canasta recolectora con telemetría en vivo** y la evaluación cuantitativa de aprovechamiento mediante **Cálculo Integral** y el **Teorema Fundamental del Cálculo (TFC)**.
 
-🔗 **Demostración en vivo:** <https://softrd.net/Temporal-Folder/Simulacion-de-arboles/>
+🔗 **Demostración en vivo:** [https://softrd.net/Temporal-Folder/Simulacion-de-arboles/](https://softrd.net/Temporal-Folder/Simulacion-de-arboles/)
 
 ---
 
@@ -215,6 +215,6 @@ Dado que `THREE.GLTFLoader` realiza peticiones HTTP para cargar `./assets/models
      ```
    * **Con VS Code:** abrir la carpeta y pulsar **Go Live** con la extensión *Live Server*.
 4. **Acceder desde el navegador:**
-   Abrir `http://localhost:8080` o probar la versión desplegada en <https://softrd.net/Temporal-Folder/Simulacion-de-arboles/>.
+   Abrir `http://localhost:8080` o probar la versión desplegada en [https://softrd.net/Temporal-Folder/Simulacion-de-arboles/](https://softrd.net/Temporal-Folder/Simulacion-de-arboles/).
 
 ---
