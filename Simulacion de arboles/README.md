@@ -218,9 +218,3 @@ Dado que `THREE.GLTFLoader` realiza peticiones HTTP para cargar `./assets/models
    Abrir `http://localhost:8080` o probar la versión desplegada en <https://softrd.net/Temporal-Folder/Simulacion-de-arboles/>.
 
 ---
-
-## 9. Autoría y Licencia
-
-Desarrollado por **Salomón Jesús Balam Chuc** (**SoftRD** — `softrd.net`), Facultad de Matemáticas (FMAT), Universidad Autónoma de Yucatán (UADY).
-
-Distribuido bajo licencia **MIT** para fines académicos, de investigación agronómica y demostración educativa.
