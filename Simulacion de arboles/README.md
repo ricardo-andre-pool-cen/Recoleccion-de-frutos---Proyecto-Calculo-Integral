@@ -140,10 +140,10 @@ $$k_{\text{eff}} = k_{\text{base}} \cdot 1.85^{\frac{T - 25}{10}} \cdot \left(1 
 
 | Cultivo | Nombre Científico | Masa Media | Pulpa Útil | Límite Golpe | Caída Base | $k_{\text{pudrición}}$ | Precio Ref. |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Zapote Mamey** | *Pouteria sapota* | $0.54\text{ kg}$ | $71\%$ | $2.8\text{ J}$ | $14\text{ frutos/día}$ | $0.18\text{ día}^{-1}$ | $\$38\text{ MXN/kg}$ |
-| **Mango Ataulfo** | *Mangifera indica* | $0.23\text{ kg}$ | $69\%$ | $1.6\text{ J}$ | $26\text{ frutos/día}$ | $0.24\text{ día}^{-1}$ | $\$28\text{ MXN/kg}$ |
-| **Zapote Domingo** | *Mammea americana L.* | $0.85\text{ kg}$ | $60\%$ | $3.5\text{ J}$ | $9\text{ frutos/día}$ | $0.21\text{ día}^{-1}$ | $\$34\text{ MXN/kg}$ |
-| **Naranja Agria** | *Citrus aurantium* | $0.19\text{ kg}$ | $52\%$ | $2.2\text{ J}$ | $30\text{ frutos/día}$ | $0.14\text{ día}^{-1}$ | $\$16\text{ MXN/kg}$ |
+| **Zapote Mamey** | *Pouteria sapota* | $0.54\text{ kg}$ | $71\%$ | $2.8\text{ J}$ | $14\text{ frutos/día}$ | $0.18\text{ día}^{-1}$ | $38 MXN/kg |
+| **Mango Ataulfo** | *Mangifera indica* | $0.23\text{ kg}$ | $69\%$ | $1.6\text{ J}$ | $26\text{ frutos/día}$ | $0.24\text{ día}^{-1}$ | $28 MXN/kg |
+| **Zapote Domingo** | *Mammea americana L.* | $0.85\text{ kg}$ | $60\%$ | $3.5\text{ J}$ | $9\text{ frutos/día}$ | $0.21\text{ día}^{-1}$ | $34 MXN/kg |
+| **Naranja Agria** | *Citrus aurantium* | $0.19\text{ kg}$ | $52\%$ | $2.2\text{ J}$ | $30\text{ frutos/día}$ | $0.14\text{ día}^{-1}$ | $16 MXN/kg |
 
 ---
 
