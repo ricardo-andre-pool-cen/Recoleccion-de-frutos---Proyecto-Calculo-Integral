@@ -22,7 +22,7 @@ Cálculo Integral Diciembre 2026
 
 ## ARTEFACTOS
 
-1. [Documento final]
+1. [Documentación](https://github.com/ricardo-andre-pool-cen/Recoleccion-de-frutos---Proyecto-Calculo-Integral/blob/Ricardo/Red%20cónica%20inteligente%20-%20Proyecto%20Cálculo%20Integral%20Equipo%204.pdf)
 
 2. [Presentación]
 
