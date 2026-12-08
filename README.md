@@ -24,7 +24,7 @@ Cálculo Integral Diciembre 2026
 
 1. [Documentación](https://github.com/ricardo-andre-pool-cen/Recoleccion-de-frutos---Proyecto-Calculo-Integral/blob/Ricardo/Red%20cónica%20inteligente%20-%20Proyecto%20Cálculo%20Integral%20Equipo%204.pdf)
 
-2. [Presentación]
+2. [Presentación](https://1drv.ms/p/c/d34cb03352ee9f63/IQBCQGAWPGBfQqEDFNnl2X47AYf_CwZw10KeauRX8Uktq18?e=N1l5gf)
 
 3. [Simulador en web](https://softrd.net/Temporal-Folder/Simulacion-de-arboles/)
 
